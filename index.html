@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Painless Root Canal Treatment in Delhi | Clove Dental</title>
 <style>
-*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+*,::before,*::after{margin:0;padding:0;box-sizing:border-box}
 body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;color:#333;background:#fff}
 a{text-decoration:none;color:inherit}
 img{max-width:100%;display:block}
@@ -154,10 +152,11 @@ img{max-width:100%;display:block}
 .bf-card .bfsub{font-size:12px;color:#888;margin-bottom:18px;line-height:1.5}
 /* Desktop bottom form: NO captcha (matches Figma) */
 .bf-card .cap-row{display:none}
-/* Plan card */
+
+/* ── PLAN CARD FIX ── */
 .plan-card{display:flex;border:1px solid #eee;border-radius:14px;overflow:hidden}
-.plan-img{width:46%;min-height:300px;position:relative;flex-shrink:0;border-radius:14px 0 0 14px;overflow:hidden}
-.plan-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.plan-img{width:46%;min-height:300px;flex-shrink:0;border-radius:14px 0 0 14px;overflow:hidden;position:relative}
+.plan-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
 .plan-body{flex:1;padding:20px 18px;display:flex;flex-direction:column;justify-content:center;background:#fff}
 .plan-body h4{font-size:14px;font-weight:700;margin-bottom:12px;color:#222;line-height:1.4}
 .plan-body ul{list-style:disc;padding-left:16px;margin-bottom:14px}
@@ -215,18 +214,21 @@ img{max-width:100%;display:block}
   .ps{padding:28px 16px}
   .sh{font-size:18px}.ss{font-size:12px;margin-bottom:20px}
 
-  /* Treatment: 1 col, image top */
+  /* Treatment cards */
   .tg{grid-template-columns:1fr;gap:14px}
-  .tc-card{flex-direction:column}
-  .tc-img{width:100%;min-width:auto;height:190px}
+  .tc-card{flex-direction:column;border-radius:14px;overflow:hidden}
+  .tc-img{width:100%;min-width:auto;height:200px;flex-shrink:0}
+  .tc-img img{width:100%;height:100%;object-fit:cover;object-position:center center;display:block}
   .tc-bd{padding:16px}
+  .tc-bd h3{font-size:15px}
+  .tc-bd .pv{font-size:16px}
 
-  /* Real smiles 2×2 */
+  /* Real smiles 2x2 */
   .sg{grid-template-columns:repeat(2,1fr);gap:12px}
-  .s-item .s-img{height:155px}
+  .s-item .s-img{height:155px;border-radius:10px}
   .s-item .snm{font-size:12px}
 
-  /* Why choose: image top, accordion below */
+  /* Why choose */
   .why-wrap{flex-direction:column;gap:0}
   .why-r{display:none}
   .why-mob-img{display:block;width:100%;margin-bottom:20px}
@@ -237,35 +239,55 @@ img{max-width:100%;display:block}
   /* Patients 2-col */
   .pg{grid-template-columns:repeat(2,1fr);gap:10px}
 
-  /* Booking: stacked */
+  /* Booking band */
   .bb{padding:20px 16px;border-radius:12px}
   .bb h2{font-size:16px;margin-bottom:14px}
-  .bb-row{flex-direction:column}
-  .bb-row .fi,.bb-row .cap-row{width:100%;flex:none;margin-bottom:10px}
-  .bb-row .cap-row{margin-bottom:0}
-  .bb-row .btn-or{width:100%;margin-top:10px;padding:13px}
+  .bb-row{flex-direction:column;gap:0}
+  .bb-row .fi{width:100%;flex:none;margin-bottom:10px}
+  .bb-row .cap-row{width:100%;flex:none;margin-bottom:10px}
+  .bb-row .cap-row .fi{flex:1;min-width:0}
+  .bb-row .cap-row .cap-box{min-width:56px;padding:11px 10px;font-size:14px;letter-spacing:2px}
+  .bb-row .btn-or{width:100%;margin-top:0;padding:13px}
   .bb-consent{text-align:left;margin-top:10px}
 
-  /* Safety 1-col */
-  .sfg{grid-template-columns:1fr;gap:14px}
-  .sf-card{min-height:240px}
+  /* Safety cards */
+  .sfg{grid-template-columns:1fr;gap:16px}
+  .sf-card{min-height:260px;border-radius:14px;overflow:hidden;position:relative}
+  .sf-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+  .sf-ov{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(to bottom,transparent 0%,rgba(10,20,30,0.92) 45%);padding:100px 18px 20px;color:#fff}
+  .sf-ov h3{font-size:15px;font-weight:800;margin-bottom:8px}
+  .sf-ov p{font-size:12px;margin-bottom:10px;line-height:1.5;opacity:.9}
+  .sbar{margin-bottom:8px}
 
-  /* Bottom: stacked. Show captcha on mobile */
+  /* Bottom section */
   .btg{grid-template-columns:1fr;gap:16px}
   .bf-card{padding:22px 18px}
   .bf-card h3{font-size:16px;text-align:center}
   .bf-card .bfsub{text-align:center}
   .bf-card .cap-row{display:flex}
-  /* Plan: image full-width, content below as SEPARATE card-like block */
-  .plan-card{flex-direction:column}
-  .plan-img{width:100%;min-height:200px;border-radius:14px 14px 0 0}
+  .bf-card .cap-row .cap-box{min-width:56px;padding:11px 10px;font-size:14px;letter-spacing:2px}
 
-  /* FAQ: single col */
+  /* ── Plan card mobile fix ── */
+  .plan-card{flex-direction:column;border:1px solid #eee;border-radius:14px;overflow:hidden}
+  .plan-img{width:100%;min-height:220px;max-height:280px;position:relative;border-radius:0;flex-shrink:0}
+  .plan-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+  .plan-body{padding:18px 16px;background:#fff}
+  .plan-body h4{font-size:13px}
+  .plan-body ul li{font-size:11px}
+  .plan-body .pprice{font-size:15px}
+  .btn-buy{width:100%;padding:12px;text-align:center}
+
+  /* FAQ single col */
   .faq-grid{grid-template-columns:1fr;gap:0}
   .faq-row span{font-size:13px}
 
   /* Toast */
   .toast{min-width:220px;max-width:calc(100vw - 32px)}
+
+  /* Captcha fix */
+  .cap-row{flex-wrap:nowrap}
+  .cap-row .fi{min-width:0;flex:1}
+  .cap-box{flex-shrink:0;min-width:56px;max-width:72px;padding:11px 8px;font-size:13px;letter-spacing:2px;word-break:break-all}
 }
 
 /* ═══════════════════════════════════════
@@ -282,14 +304,15 @@ img{max-width:100%;display:block}
 .m-brand .bk{font-size:13px;font-weight:800;color:#cc0000}
 .m-brand .bs{font-size:12px;font-weight:700;color:#0055aa}
 .m-brand .ba{font-size:14px;font-weight:900;color:#333;letter-spacing:2px}
-.m-himg img{width:100%;height:280px;object-fit:cover;object-position:center top}
+.m-himg{overflow:hidden;width:100%}
+.m-himg img{width:100%;height:280px;object-fit:cover;object-position:center top;display:block}
 .m-htxt{padding:20px 16px 0}
 .m-htxt h1{font-size:20px;font-weight:800;color:#222;line-height:1.3;margin-bottom:6px}
 .m-htxt h1 .org{color:#e67e22}
 .m-htxt p{font-size:12px;color:#555;margin-bottom:16px;line-height:1.5}
 .m-abtn{width:100%;display:flex;justify-content:center;align-items:center;gap:6px;background:#e67e22;color:#fff;border:none;padding:13px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
 
-/* Mobile stats - with icons + vertical dividers */
+/* Mobile stats */
 .m-stats{display:flex;align-items:center;padding:14px 4px;border-top:1px solid #eee;border-bottom:1px solid #eee;margin-top:16px}
 .m-stat{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;position:relative}
 .m-stat+.m-stat::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);height:28px;width:1px;background:#eee}
@@ -328,7 +351,7 @@ img{max-width:100%;display:block}
 
 <div class="tc" id="tc"></div>
 
-<!-- ══ DESKTOP HEADER ══ -->
+<!-- DESKTOP HEADER -->
 <header class="dh">
   <div class="dh-logo">clove<span>:)</span></div>
   <div class="dh-act">
@@ -337,7 +360,7 @@ img{max-width:100%;display:block}
   </div>
 </header>
 
-<!-- ══ MOBILE HEADER ══ -->
+<!-- MOBILE HEADER -->
 <header class="m-header">
   <div>
     <div class="m-logo">clove<span>:)</span></div>
@@ -349,13 +372,11 @@ img{max-width:100%;display:block}
   </button>
 </header>
 
-<!-- ══ DESKTOP HERO ══ -->
+<!-- DESKTOP HERO -->
 <section class="d-hero">
   <div class="d-hi">
     <img src="1.jpeg" alt="Dentist">
-    <div class="d-hov">
-      
-    </div>
+    <div class="d-hov"></div>
   </div>
   <div class="d-hf">
     <h2>Get Expert Dental Guidance in Delhi</h2>
@@ -368,7 +389,7 @@ img{max-width:100%;display:block}
   </div>
 </section>
 
-<!-- ══ DESKTOP STATS ══ -->
+<!-- DESKTOP STATS TICKER -->
 <div class="d-stats">
   <div class="d-st">
     <div class="sti"><svg viewBox="0 0 24 24" fill="none" stroke="#e67e22" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="sn">600+</span><span class="sl">Clinics</span></div>
@@ -384,13 +405,11 @@ img{max-width:100%;display:block}
   </div>
 </div>
 
-<!-- ══ MOBILE HERO ══ -->
+<!-- MOBILE HERO -->
 <div class="m-hero">
   <div class="m-brand"><span class="bk">KaVo</span><span class="bs">straumann</span><span class="ba">AB</span></div>
   <div class="m-himg"><img src="1.jpeg" alt="Dentist"></div>
-  <div class="m-htxt">
-    
-  </div>
+  <div class="m-htxt"></div>
   <div class="m-stats">
     <div class="m-stat"><svg viewBox="0 0 24 24" fill="none" stroke="#e67e22" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="msn">550+</span><span class="msl">Clinics</span></div>
     <div class="m-stat"><svg viewBox="0 0 24 24" fill="none" stroke="#e67e22" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg><span class="msn">1200+</span><span class="msl">Dentists</span></div>
@@ -407,7 +426,7 @@ img{max-width:100%;display:block}
   </div>
 </div>
 
-<!-- ══ TREATMENT CARDS ══ -->
+<!-- TREATMENT TYPES -->
 <section class="ps">
   <div class="si">
     <h2 class="sh">Types of Root Canal Treatments</h2>
@@ -437,7 +456,7 @@ img{max-width:100%;display:block}
   </div>
 </section>
 
-<!-- ══ REAL SMILES ══ -->
+<!-- REAL SMILES -->
 <section class="ps psbg">
   <div class="si">
     <h2 class="sh">Real Smiles, Real Transformations</h2>
@@ -451,14 +470,13 @@ img{max-width:100%;display:block}
   </div>
 </section>
 
-<!-- ══ WHY CHOOSE ══ -->
+<!-- WHY CHOOSE -->
 <section class="ps">
   <div class="si">
     <h2 class="sh">Why Choose Clove Dental</h2>
     <p class="ss">Clove Dental is India's Leading dental care brand with 600+ clinic nationwide</p>
     <div class="why-wrap">
       <div class="why-l">
-        <!-- Mobile image (full width above accordion) -->
         <div class="why-mob-img"><img src="8.jpeg" alt="Team"></div>
         <div class="why-row" onclick="toggleWhy(this)"><span>DORI - A.I. enabled Dental chair</span><span class="wp">+</span></div>
         <div class="why-ans">DORI is Clove Dental's proprietary AI-powered dental chair that enhances precision and comfort during all procedures.</div>
@@ -476,7 +494,7 @@ img{max-width:100%;display:block}
   </div>
 </section>
 
-<!-- ══ PATIENTS SAY ══ -->
+<!-- PATIENTS -->
 <section class="ps psbg">
   <div class="si">
     <h2 class="sh">What Our Patients Say</h2>
@@ -492,7 +510,7 @@ img{max-width:100%;display:block}
   </div>
 </section>
 
-<!-- ══ BOOKING BAND ══ -->
+<!-- BOOKING BAND -->
 <section class="ps" id="bookSec">
   <div class="si">
     <div class="bb">
@@ -508,24 +526,23 @@ img{max-width:100%;display:block}
   </div>
 </section>
 
-<!-- ══ SAFETY ══ -->
+<!-- SAFETY -->
 <section class="ps psbg">
   <div class="si">
     <h2 class="sh">Safety, Precision, and Innovation</h2>
     <p class="ss">Advanced care with top safety, sterilization, and technology</p>
     <div class="sfg">
-      <div class="sf-card"><img src="15.jpeg" alt="Safety"><div class="sf-ov"><h3></h3><div class="sbar g"></div><p></p><div class="lm"><div class="lmc">&#8594;</div></div></div></div>
-      <div class="sf-card"><img src="16.jpeg" alt="Cleanliness"><div class="sf-ov"><h3></h3><div class="sbar t"></div><p></p><div class="lm"><div class="lmc">&#8594;</div></div></div></div>
-      <div class="sf-card"><img src="17.jpeg" alt="AIPS"><div class="sf-ov"><h3> <strong></strong></h3><div class="sbar o"></div><p></p><div class="lm"><div class="lmc">&#8594;</div></div></div></div>
+      <div class="sf-card"><img src="15.jpeg" alt="Safety"><div class="sf-ov"><h3></h3><div class="sbar g"></div><p></p><div class="lm"><div class="lmc">&#8594;</div><span></span></div></div></div>
+      <div class="sf-card"><img src="16.jpeg" alt="Cleanliness"><div class="sf-ov"><div class="sbar t"></div><div class="lm"><div class="lmc">&#8594;</div><span></span></div></div></div>
+      <div class="sf-card"><img src="17.jpeg" alt="AIPS"><div class="sf-ov"><h3></h3><div class="sbar o"></div><div class="lm"><div class="lmc">&#8594;</div><span></span></div></div></div>
     </div>
   </div>
 </section>
 
-<!-- ══ BOTTOM FORM + PLAN ══ -->
+<!-- BOTTOM GRID: FORM + PLAN CARD -->
 <section class="ps">
   <div class="si">
     <div class="btg">
-      <!-- Left: form (desktop = no captcha, mobile = captcha shown via CSS) -->
       <div class="bf-card">
         <h3>Expert Guidance for Healthy Smiles</h3>
         <p class="bfsub">Book your free consultation today and take the first step towards healthy, beautiful teeth.</p>
@@ -535,7 +552,7 @@ img{max-width:100%;display:block}
         <p class="consent"><input type="checkbox" id="btm-ck"><label for="btm-ck">I agree to CLOVE Dental's <a href="#">Terms</a> and <a href="#">Privacy Policy</a> and consent to contact via phone, email, or SMS.</label></p>
         <button class="btn-or" onclick="doForm('btm')">Book a Free Consultation</button>
       </div>
-      <!-- Right: plan card -->
+      <!-- PLAN CARD with FIXED image -->
       <div class="plan-card">
         <div class="plan-img"><img src="21.jpeg" alt="Clove Dental Plan"></div>
         <div class="plan-body">
@@ -554,7 +571,7 @@ img{max-width:100%;display:block}
   </div>
 </section>
 
-<!-- ══ FAQ ══ -->
+<!-- FAQ -->
 <section class="ps psbg">
   <div class="si">
     <h2 class="sh">Frequently Asked Questions</h2><br>
@@ -581,7 +598,7 @@ img{max-width:100%;display:block}
   </div>
 </section>
 
-<!-- ══ DESKTOP FOOTER (logo | divider | links stacked | copyright below) ══ -->
+<!-- DESKTOP FOOTER -->
 <footer class="d-footer">
   <div class="d-fl">
     <div class="fl-logo">clove<span>:)</span></div>
@@ -596,7 +613,7 @@ img{max-width:100%;display:block}
 </footer>
 <div class="d-fcopy">All Rights Reserved - 2024, Clove Dental (a brand name of M/s. 5Star Dental Centre Private Limited). Managed By Unbound</div>
 
-<!-- ══ MOBILE FOOTER (logo left | links right | divider | copyright) ══ -->
+<!-- MOBILE FOOTER -->
 <footer class="m-footer">
   <div class="mf-top">
     <div>
@@ -612,7 +629,7 @@ img{max-width:100%;display:block}
   <p class="mfcopy">© Copyright 2021 All Rights Reserved. Innovative Oral Care Solutions Pvt. Ltd. Managed By Unbundl</p>
 </footer>
 
-<!-- ══ MOBILE BOTTOM NAV ══ -->
+<!-- MOBILE BOTTOM NAV -->
 <div class="m-botnav">
   <div class="m-bn">
     <button class="m-bn-btn primary" onclick="scrollToMForm()">
@@ -659,7 +676,6 @@ function doForm(id){
   const errs=[];
   if(!vN(ne.value)){hiErr(ne);errs.push('Please enter your full name (min 2 characters).');}
   if(!vP(pe.value)){hiErr(pe);errs.push('Enter a valid 10-digit Indian mobile number starting with 6–9.');}
-  /* Only validate captcha if the field is visible */
   if(ce&&ce.offsetParent!==null&&!vC(ce.value,cv)){hiErr(ce);errs.push('Incorrect captcha. Please enter: '+cv);}
   if(errs.length){errs.forEach(e=>showToast('error','Please fix this',e));return;}
   showToast('success','Appointment Requested! 🎉','Our team will call you within 30 minutes to confirm.');
